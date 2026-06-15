@@ -805,7 +805,6 @@ static bool_t unescape_string(char *str, size_t *len, bool_t cls) { /* cls: TRUE
             switch (str[i]) {
             case '\'': str[j++] = '\''; break;
             case '\"': str[j++] = '\"'; break;
-            case '0': str[j++] = '\x00'; break;
             case 'a': str[j++] = '\x07'; break;
             case 'b': str[j++] = '\x08'; break;
             case 'f': str[j++] = '\x0c'; break;
@@ -915,6 +914,29 @@ static bool_t unescape_string(char *str, size_t *len, bool_t cls) { /* cls: TRUE
                         }
                     }
                     i += t ? 10 : 4;
+                }
+                break;
+            case '0':
+            case '1':
+            case '2':
+            case '3':
+            case '4':
+            case '5':
+            case '6':
+            case '7':
+                {
+                    char s = 0;
+                    size_t k;
+                    for (k = 0; k < 3; k++) {
+                        char c;
+                        c = str[i + k];
+                        if (c < '0' || c > '7') break;
+                        c -= '0';
+                        s = s * 8 + c;
+                    }
+                    // k can never be less than 1
+                    i += k - 1;
+                    str[j++] = s;
                 }
                 break;
             case '\n': break;

@@ -13,9 +13,8 @@ FILE <- (LOWER_LETTER / UPPER_LETTER / DIGIT / UNICODE / ESCAPED / CARET / SPACE
 
 # simple character class
 LOWER_LETTER <- [a-z]       { print_esc("LOWER", $0); }
-# octal escapes (FIXME: octals do not work)
-# UPPER_LETTER <- [\101-\132] { print_esc("UPPER", $0); }
-UPPER_LETTER <- [A-Z]       { print_esc("UPPER", $0); }
+UPPER_LETTER <- [\101-\132] { print_esc("UPPER", $0); }
+# UPPER_LETTER <- [A-Z]       { print_esc("UPPER", $0); }
 # hexadecimal escapes
 DIGIT <- [\x30-\x39]        { print_esc("DIGIT", $0); }
 # some unicode chars
